@@ -1,60 +1,60 @@
 # crisp-stack-skills
 
-简体中文 | [English](README.en.md)
+English | [简体中文](README.zh-CN.md)
 
-**四个给 AI 助手用的技能包，专治"AI 干活很快，但干完才发现方向错了"。**
+**Four skill packs for AI assistants. They stop the most common failure: the AI works fast, finishes, and you find out it built the wrong thing.**
 
-现在很多 AI 工具（Claude Code、Cursor、Codex CLI、WorkBuddy 等）支持一种叫 Skill 的东西。它就是一个 Markdown 文件，AI 在合适的时候自己打开读，然后照着做。这个仓库里有四个这样的文件，每个堵一种最常见的翻车场景。它们不是程序，没有脚本和依赖，也不会改你的电脑设置。
+Many AI tools (Claude Code, Cursor, Codex CLI, WorkBuddy and others) support skills. A skill is a Markdown file that the AI opens when it fits and then follows. This repo holds four of them, one for each common way AI work goes wrong. They are not programs. They have no scripts, no dependencies, and they do not change your machine.
 
-## 目录
+## Contents
 
-- [四个技能包各管什么](#四个技能包各管什么)
-- [我该用哪个](#我该用哪个)
-- [怎么装](#怎么装)
-- [怎么用](#怎么用)
-- [一个完整的例子](#一个完整的例子)
-- [常见问题](#常见问题)
-- [许可证](#许可证)
+- [What each skill fixes](#what-each-skill-fixes)
+- [Which one do I need](#which-one-do-i-need)
+- [Install](#install)
+- [How to use](#how-to-use)
+- [A full example](#a-full-example)
+- [FAQ](#faq)
+- [License](#license)
 
-## 四个技能包各管什么
+## What each skill fixes
 
-| 技能包 | 它治什么毛病 | 用大白话说 |
+| Skill | The problem it fixes | In plain words |
 |---|---|---|
-| `crisp-anti-drift` | AI 理解错了任务，还埋头做完了 | 开工前，让 AI 用自己的话复述它要做的事、它猜了什么、它不做什么，然后停下等你说"开工"。问的这一轮它不碰任何文件。 |
-| `crisp-deepen` | 你知道想要什么，但说不出来 | 你只有一句话，AI 按这行的专家视角补上 5 到 9 个你没想到的决定，给你 5 到 9 个能把这些决定说清楚的词，再把你的原话改写成一份专业需求。 |
-| `crisp-reverse-interview` | 你说不清标准，但看到结果就知道对不对 | AI 一次只问你一个问题，通常 4 到 5 个（最多 7 个），问的都是你靠回忆就能答的（比如"上一次让你觉得不对的那版长什么样"）。问完给你一张 3 到 7 行的验收清单，你点头才开工。 |
-| `crisp-moonshot-goal` | 第一版还行，但你想让它好十倍，而且不想只听一句"改好了" | 先定尺子再改。改之前锁死指标和基线，改完报实测数字（拿到 3 倍就说 3 倍），附三条按翻车概率排序的反例，第一条专门打自己的脸。 |
+| `crisp-anti-drift` | The AI misread the task and finished it anyway | Before starting, the AI restates what it is going to do, what it assumed, and what it will not touch. Then it stops and waits for your go. It touches no files while asking. |
+| `crisp-deepen` | You know what you want but cannot put it into words | You give one sentence. The AI adds the 5 to 9 decisions an expert in the field would make, gives you 5 to 9 terms that name those decisions, then rewrites your sentence as a professional brief. |
+| `crisp-reverse-interview` | You cannot state the standard, but you know it when you see it | The AI asks one question at a time, usually 4 or 5 in total (capped at 7), and each question is answerable from memory ("what did the last version you rejected look like?"). Then it reads back a 3 to 7 line acceptance checklist and starts only after you confirm. |
+| `crisp-moonshot-goal` | The first version is fine, you want it ten times better, and you refuse to accept "done" without proof | Set the ruler before editing. The metric and baseline are locked first, the reported number is the measured one (3x is reported as 3x), and the delivery carries three ranked counterexamples, the first aimed at its own claim. |
 
-## 我该用哪个
+## Which one do I need
 
-先问自己一个问题：现在卡住你的是什么？
+Ask yourself one question: what is missing right now?
 
-| 卡住你的东西 | 用这个 | 你可以这样说 |
+| What is missing | Use this | Say this |
 |---|---|---|
-| 不确定 AI 听懂没有 | `crisp-anti-drift` | "先别着急执行，说说你打算怎么做" |
-| 缺词，不知道怎么描述 | `crisp-deepen` | "我不知道怎么说，你帮我把需求说专业" |
-| 缺标准，说得出好坏但说不出规则 | `crisp-reverse-interview` | "你先问我，一次问一个" |
-| 已经有第一版，要大幅提升还要证据 | `crisp-moonshot-goal` | "别光说改好了，给我证据" |
+| You are not sure the AI understood the task | `crisp-anti-drift` | "Restate the goal before starting" |
+| You lack the words to describe it | `crisp-deepen` | "I lack the vocabulary. Deepen my request" |
+| You can judge the result but cannot state the rule | `crisp-reverse-interview` | "Interview me, one question at a time" |
+| A first version exists and you want a big jump with evidence | `crisp-moonshot-goal` | "Prove it works. Show me the failure modes" |
 
-前三个在开工前用，按"缺的东西在哪"三选一：缺的是"我对需求的理解"用 `crisp-anti-drift`，缺的是"这一行的词"用 `crisp-deepen`，缺的是"你脑子里那套标准"用 `crisp-reverse-interview`。第四个在有了第一版之后用。
+The first three run before work starts. Pick by where the missing piece lives: your reading of the request (`crisp-anti-drift`), the field's vocabulary (`crisp-deepen`), or your own unspoken criteria (`crisp-reverse-interview`). The fourth runs after a first version exists.
 
-## 怎么装
+## Install
 
-### 方法一：装进 AI 工具的 skills 目录（推荐）
+### Option 1: copy into your tool's skills directory (recommended)
 
-第一步，下载这个仓库：
+Step 1, clone the repo:
 
 ```bash
 git clone https://github.com/justcrisp/crisp-stack-skills.git
 ```
 
-第二步，把 `skills/` 里的四个文件夹复制到你的 AI 工具读取 skills 的目录：
+Step 2, copy the four folders into the directory your AI tool reads skills from:
 
 ```bash
-# Claude Code（个人级，所有项目都能用）
+# Claude Code (personal, all projects)
 mkdir -p ~/.claude/skills && cp -r crisp-stack-skills/skills/* ~/.claude/skills/
 
-# Claude Code（只在这个项目里用）
+# Claude Code (this project only)
 mkdir -p .claude/skills && cp -r crisp-stack-skills/skills/* .claude/skills/
 
 # Cursor
@@ -67,66 +67,66 @@ mkdir -p ~/.codex/skills && cp -r crisp-stack-skills/skills/* ~/.codex/skills/
 mkdir -p ~/.workbuddy-ai/skills && cp -r crisp-stack-skills/skills/* ~/.workbuddy-ai/skills/
 ```
 
-不知道你的工具读哪个目录？在它的设置里搜 "skills"，或者直接问它："我的 skills 目录在哪？" Cursor 的部分版本也读取 `.agents/skills/`，如果 `~/.cursor/skills/` 没生效，把文件夹放到那里。
+If you do not know which directory your tool reads, search "skills" in its settings, or ask it: "Where is my skills directory?" Some Cursor versions read `.agents/skills/` instead, so move the folders there if `~/.cursor/skills/` has no effect.
 
-第三步，验证装好了。在对话里说一句"先别着急执行，说说你打算怎么做"。AI 如果开始复述目标并停下来等你确认，就说明装上了。
+Step 3, check that it worked. Type "Restate the goal before starting" in a chat. If the AI restates the task and stops to wait for your confirmation, the skill is active.
 
-### 方法二：不装，直接让它读
+### Option 2: skip the install and let it read the file
 
-把 `skills/crisp-anti-drift/SKILL.md` 整个文件贴进对话框，或者放进项目的规则文件（`CLAUDE.md`、`AGENTS.md`、`.cursorrules` 等），然后说"按这个规则来"。适合临时用一次。
+Paste the whole `skills/crisp-anti-drift/SKILL.md` into the chat, or put it in your project rules file (`CLAUDE.md`, `AGENTS.md`, `.cursorrules` and so on), then say "follow these rules". Good for a one-off.
 
-## 怎么用
+## How to use
 
-装好以后有两种触发方式。
+Once installed, you can trigger a skill in two ways.
 
-**说出触发词。** 每个技能包开头的 `description` 里都写了中英文触发词，AI 会自己判断该不该用。常用说法：
+**Say a trigger phrase.** Each skill lists Chinese and English trigger phrases in its `description`. The AI picks the right skill on its own. Common ones:
 
-| 技能包 | 中文触发词 | 英文触发词 |
+| Skill | Chinese triggers | English triggers |
 |---|---|---|
 | `crisp-anti-drift` | 先别着急执行、复述目标、确认后再动手、你理解我的意思吗 | restate the goal before starting, anti-drift |
 | `crisp-deepen` | 我词穷、我不知道怎么说、专家会怎么做、有什么我没想到的 | I lack the vocabulary, deepen my request |
 | `crisp-reverse-interview` | 我脑子有点乱、你先问我、每次只问一个问题、什么算不合格 | interview me, ask me one question at a time |
 | `crisp-moonshot-goal` | 不要小修小补、给我证据、列三个反例、怎么证明有效 | prove it works, show me the failure modes |
 
-**直接点名。** 如果你的工具支持 `/技能名`，直接打 `/crisp-anti-drift`。不支持就直说："用 crisp-deepen 这个技能帮我处理下面这句话：……"
+**Name it directly.** If your tool supports `/skill-name`, type `/crisp-anti-drift`. If not, say: "Use the crisp-deepen skill on this sentence: ..."
 
-## 一个完整的例子
+## A full example
 
-你说：
+You say:
 
-> 帮我把这个脚本改成能批量跑，明天要用。
+> Make this script handle batch runs. I need it tomorrow.
 
-没装技能的 AI 通常会直接开始改代码。装了 `crisp-anti-drift` 的 AI 会先回你一段话，然后停下：
+An AI without the skill usually starts editing code. An AI with `crisp-anti-drift` replies first and then stops:
 
-> 目标：明天你能自己把手上那批文件跑完，不用守着终端一个个敲。
-> 问题：现在一次只能喂一个路径，你有几十个要过，手动跑不完。
-> 步骤：① 先只读，把脚本真正吃什么样的输入写清楚（不改代码）；② 加一个目录参数和循环，单文件用法不变；③ 拿两个真实文件跑一遍，把输出贴给你看，你点头再往下。
-> 假设：大约几十个文件、格式一致；"明天要用"是要真跑完，不是演示。
-> 不做：不动解析逻辑，不加并行。
-> 确认，或者指出哪条假设不对，我重排。
+> Goal: tomorrow you can run the whole batch yourself without babysitting the terminal.
+> Problem: the script takes one path at a time, you have dozens to get through, and doing it by hand will not finish.
+> Steps: (1) read only, write down the input contract the script actually expects (no code changes); (2) add a folder argument and a loop, single-file usage unchanged; (3) run it on two real files and show you the output, and you decide before step 3 starts.
+> Assumed: about a few dozen files, all the same format; "tomorrow" means a real run, not a demo.
+> Not doing: no changes to the parsing logic, no parallelism.
+> Confirm, or correct an assumption and I will re-plan.
 
-这时你只要做两件事之一：回"开工"，或者改一行，比如"不是几十个，是三千个，而且格式不统一"。哪种都比等它改完才发现方向错了便宜。
+Now you do one of two things: say "go", or correct one line, such as "not dozens, three thousand, and the formats are mixed". Either is cheaper than finding out after the rewrite that the AI aimed at the wrong target.
 
-## 常见问题
+## FAQ
 
-**中文能用吗？**
-能。四个技能包里都自带中英文模板。你用中文说，AI 就用中文回。
+**Does it work in Chinese?**
+Yes. All four skills ship with Chinese and English templates. Speak Chinese and the AI answers in Chinese.
 
-**会不会拖慢我？**
-`crisp-anti-drift` 会多一轮确认，这是故意的。改个错别字、调个文案这种小事别用它，技能里也写明了什么时候不该触发。
+**Will it slow me down?**
+`crisp-anti-drift` adds one round of confirmation on purpose. Do not use it for a typo or a copy tweak. The skill states when it should not fire.
 
-**它会改我的代码或电脑设置吗？**
-不会。技能包只是 Markdown 说明书。四个里只有 `crisp-anti-drift` 被明确规定为只读，问的那一轮一个文件都不碰。
+**Does it change my code or my machine?**
+No. Skills are Markdown instructions. Among the four, `crisp-anti-drift` is explicitly read-only: during the restatement round it touches no files.
 
-**四个都要装吗？**
-不用。装你用得上的就行，互相之间不依赖。只装一个的话，建议先装 `crisp-anti-drift`，它最通用。
+**Do I need all four?**
+No. Install what you use. They do not depend on each other. If you install one, start with `crisp-anti-drift`, it applies to the most situations.
 
-**只能在 Claude Code 里用吗？**
-不是。任何能读 `SKILL.md` 的 AI 工具都能用，包括 Claude Code、Cursor、Codex CLI、WorkBuddy 等。不支持 skills 的工具用方法二。
+**Is this Claude Code only?**
+No. Any tool that reads `SKILL.md` works, including Claude Code, Cursor, Codex CLI and WorkBuddy. For tools without skill support, use Option 2.
 
-**这些技能是谁写的？**
-`justcrisp`。每个技能包都在 `SKILL.md` 头部标了版本号和 MIT 许可证。
+**Who wrote these?**
+`justcrisp`. Each skill states its version and the MIT license in the `SKILL.md` header.
 
-## 许可证
+## License
 
-MIT。随便用、随便改、商用也行，保留版权声明即可。见 [LICENSE](LICENSE)。
+MIT. Use it, change it, ship it commercially, keep the copyright notice. See [LICENSE](LICENSE).
